@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calcul de valeur du stock</title>
+    <style>
+        body {
+            max-width: 720px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+            color: #263238;
+            font: 1rem/1.5 "Segoe UI", Arial, sans-serif;
+            background: #f7f7f2;
+        }
+
+        h1 {
+            color: #176b87;
+        }
+
+        fieldset {
+            margin: 1rem 0;
+            padding: 1rem;
+            border: 1px solid #d8e0db;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        label {
+            display: inline-block;
+            margin: 0.5rem 1rem 0.5rem 0;
+        }
+
+        input {
+            display: block;
+            width: 10rem;
+            padding: 0.5rem;
+        }
+
+        button {
+            padding: 0.7rem 1rem;
+            border: 0;
+            border-radius: 6px;
+            color: #fff;
+            background: #176b87;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Calcul de valeur du stock</h1>
+    <p>Saisissez le prix unitaire et la quantité de chaque article.</p>
+
+    <form action="calcul.php" method="post">
+        <fieldset>
+            <legend>Carnet</legend>
+            <label>
+                Prix unitaire
+                <input type="number" name="prix_unitaire[]" min="0" step="0.01" value="120" required>
+            </label>
+            <label>
+                Quantité
+                <input type="number" name="quantite[]" min="0" step="1" value="2" required>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Stylo</legend>
+            <label>
+                Prix unitaire
+                <input type="number" name="prix_unitaire[]" min="0" step="0.01" value="80" required>
+            </label>
+            <label>
+                Quantité
+                <input type="number" name="quantite[]" min="0" step="1" value="3" required>
+            </label>
+        </fieldset>
+
+        <button type="submit">Calculer la valeur du stock</button>
+    </form>
+</body>
+</html>

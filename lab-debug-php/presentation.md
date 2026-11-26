@@ -1,18 +1,20 @@
-Use this exact Marp `style` block in Lab presentations:
-
-```yaml
+---
+marp: true
+theme: default
+paginate: true
+size: 16:9
 style: |
   :root {
-    --bg: #0B1628;
-    --surface: #16263D;
-    --card: #20334D;
-    --accent: #38BDF8;
-    --accent-hover: #0EA5E9;
-    --light: #BAE6FD;
-    --text: #E2E8F0;
-    --white: #FFFFFF;
-    --muted: #8293A8;
-    --border: #2B4365;
+    --bg: #F7F7F2;
+    --surface: #EEF1EB;
+    --card: #F2F4EF;
+    --accent: #176B87;
+    --accent-hover: #12566D;
+    --light: #24566A;
+    --text: #263238;
+    --white: #1F2933;
+    --muted: #63717A;
+    --border: #D8E0DB;
   }
 
   section {
@@ -82,7 +84,7 @@ style: |
   }
 
   pre {
-    background: #070D18 !important;
+    background: #EDF1F2 !important;
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent);
     border-radius: 8px;
@@ -92,13 +94,13 @@ style: |
 
   pre code {
     background: none !important;
-    color: #F8FAFC !important;
+    color: #263238 !important;
     font-size: 16px !important;
     line-height: 1.35 !important;
   }
 
   pre code span, pre code * {
-    color: #F8FAFC !important;
+    color: #263238 !important;
   }
 
   blockquote {
@@ -122,7 +124,7 @@ style: |
   }
 
   th {
-    background: #1E3A5F !important;
+    background: #DFEAE9 !important;
     color: var(--accent) !important;
     padding: 12px 18px !important;
     border: 1px solid var(--border) !important;
@@ -146,7 +148,7 @@ style: |
   }
 
   td code {
-    background: #070D18 !important;
+    background: #F7F7F2 !important;
     color: var(--accent) !important;
     border: 1px solid var(--border) !important;
     padding: 3px 8px !important;
@@ -166,7 +168,7 @@ style: |
     flex-direction: column !important;
     justify-content: flex-start !important;
     align-items: flex-start !important;
-    border-top: 5px solid var(--accent);
+    border-top: 5px solid #38BDF8;
   }
 
   section.cover p:first-of-type,
@@ -204,7 +206,7 @@ style: |
   section.cover h1,
   section[data-marpit-pagination="1"] h1 {
     font-size: 50px !important;
-    color: var(--white) !important;
+    color: #FFFFFF !important;
     text-align: left !important;
     margin: 20px 0 14px 0 !important;
     font-weight: 700 !important;
@@ -213,7 +215,7 @@ style: |
 
   section.cover p:not(:first-of-type),
   section[data-marpit-pagination="1"] p:not(:first-of-type) {
-    color: var(--text) !important;
+    color: #E2E8F0 !important;
     font-size: 26px !important;
     line-height: 1.6 !important;
     text-align: left !important;
@@ -222,7 +224,7 @@ style: |
 
   section.cover p:not(:first-of-type) strong,
   section[data-marpit-pagination="1"] p:not(:first-of-type) strong {
-    color: var(--accent) !important;
+    color: #38BDF8 !important;
   }
 
   section.cover::after,
@@ -238,4 +240,58 @@ style: |
     content: "" !important;
     display: none !important;
   }
-```
+---
+
+![Solicode](logo_solicode.png) ![OFPPT](ofppt_logo.png)
+
+# Débogage PHP
+
+## Extension PHP Debug 
+
+**Étudiante :** Ranya Amzghar  
+**Encadrant :** Essarraj Fouad
+
+---
+
+## Plan 
+
+1. Problème et besoin
+2. Définitions
+3. Solution et pratique
+
+---
+
+## Problème et besoin
+
+**Problème**
+
+> Lorsqu’une erreur se produisait dans le code PHP, il était difficile de savoir exactement sur quelle ligne elle se trouvait.
+
+**Besoin**
+
+> Identifier la ligne exacte où l’erreur se produit et la corriger rapidement grâce au débogage PHP.
+
+---
+
+## Définitions
+
+### Débogage
+
+Le **débogage** est une démarche qui consiste à reproduire un problème, observer l'exécution, localiser sa cause et vérifier la correction.
+
+Il s'applique aux erreurs d'exécution comme aux résultats inattendus.
+
+---
+
+## Solution — Préparer le débogueur
+
+La solution proposée est d'utiliser l'extension **PHP Debug** dans VS Code.
+
+1. Installer **PHP Debug** (`xdebug.php-debug`) dans VS Code.
+2. Activer Xdebug pour PHP CLI.
+3. Démarrer **Listen for Xdebug** sur le port `9003`.
+4. Placer un point d'arrêt et lancer le script.
+
+---
+
+## Démonstration
