@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-class Section
-{
+class Section{
     public function __construct(
         public int $id,
         public string $nom,
@@ -12,41 +11,34 @@ class Section
     }
 }
 
-interface SectionRepository
-{
+interface SectionRepository{
     public function save(Section $section): void;
 
     public function findByName(string $nom): ?Section;
 }
 
-class SectionDAO implements SectionRepository
-{
+class SectionDAO implements SectionRepository{
     private array $sections = [];
 
-    public function save(Section $section): void
-    {
+    public function save(Section $section): void{
         $this->sections[$section->nom] = $section;
     }
 
-    public function findByName(string $nom): ?Section
-    {
+    public function findByName(string $nom): ?Section{
         return $this->sections[$nom] ?? null;
     }
 }
 
-class SectionService
-{
+class SectionService{
     public function __construct(private SectionRepository $repository)
     {
     }
 
-    public function create(Section $section): void
-    {
+    public function create(Section $section): void{
         $this->repository->save($section);
     }
 
-    public function find(string $nom): ?Section
-    {
+    public function find(string $nom): ?Section{
         return $this->repository->findByName($nom);
     }
 }

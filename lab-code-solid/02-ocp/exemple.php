@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-class Section
-{
+class Section{
     public function __construct(
         public int $id,
         public string $nom,
@@ -12,35 +11,28 @@ class Section
     }
 }
 
-interface SectionFormatter
-{
+interface SectionFormatter{
     public function format(Section $section): string;
 }
 
-class TextFormatter implements SectionFormatter
-{
-    public function format(Section $section): string
-    {
+class TextFormatter implements SectionFormatter{
+    public function format(Section $section): string{
         return 'Section : ' . $section->nom;
     }
 }
 
-class HtmlFormatter implements SectionFormatter
-{
-    public function format(Section $section): string
-    {
+class HtmlFormatter implements SectionFormatter{
+    public function format(Section $section): string{
         return '<h2>' . $section->nom . '</h2>';
     }
 }
 
-class SectionDisplay
-{
+class SectionDisplay{
     public function __construct(private SectionFormatter $formatter)
     {
     }
 
-    public function show(Section $section): string
-    {
+    public function show(Section $section): string{
         return $this->formatter->format($section);
     }
 }

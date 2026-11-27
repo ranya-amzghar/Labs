@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-class Section
-{
+class Section{
     public function __construct(
         public int $id,
         public string $nom,
@@ -11,22 +10,18 @@ class Section
     ) {
     }
 
-    public function getDisplayName(): string
-    {
+    public function getDisplayName(): string{
         return $this->nom;
     }
 }
 
-class FeaturedSection extends Section
-{
-    public function getDisplayName(): string
-    {
+class FeaturedSection extends Section{
+    public function getDisplayName(): string{
         return 'À la une : ' . $this->nom;
     }
 }
 
-function showSection(Section $section): string
-{
+function showSection(Section $section): string{
     return $section->getDisplayName();
 }
 

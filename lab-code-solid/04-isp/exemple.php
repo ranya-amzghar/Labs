@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-class Section
-{
+class Section{
     public function __construct(
         public int $id,
         public string $nom,
@@ -12,33 +11,27 @@ class Section
     }
 }
 
-interface SectionReader
-{
+interface SectionReader{
     public function findAll(): array;
 }
 
-interface SectionWriter
-{
+interface SectionWriter{
     public function save(Section $section): void;
 }
 
-class SectionDAO implements SectionReader, SectionWriter
-{
+class SectionDAO implements SectionReader, SectionWriter{
     private array $sections = [];
 
-    public function save(Section $section): void
-    {
+    public function save(Section $section): void{
         $this->sections[] = $section;
     }
 
-    public function findAll(): array
-    {
+    public function findAll(): array{
         return $this->sections;
     }
 }
 
-function listSectionNames(SectionReader $reader): string
-{
+function listSectionNames(SectionReader $reader): string{
     $names = [];
 
     foreach ($reader->findAll() as $section) {

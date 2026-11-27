@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-class Section
-{
+class Section{
     public function __construct(
         public int $id,
         public string $nom,
@@ -12,18 +11,14 @@ class Section
     }
 }
 
-class SectionValidator
-{
-    public function validate(Section $section): bool
-    {
+class SectionValidator{
+    public function validate(Section $section): bool{
         return strlen($section->nom) >= 4;
     }
 }
 
-class SectionDAO
-{
-    public function save(Section $section): string
-    {
+class SectionDAO{
+    public function save(Section $section): string{
         return 'Section saved in database: ' . $section->nom;
     }
 }
