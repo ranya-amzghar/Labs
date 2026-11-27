@@ -249,7 +249,7 @@ style: |
 ## Extension PHP Debug 
 
 **Étudiante :** Ranya Amzghar  
-**Encadrant :** Essarraj Fouad
+**Encadrant :** Es-sarraj Fouad
 
 ---
 

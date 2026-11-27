@@ -307,7 +307,7 @@ style: |
 **SRP · OCP · LSP · ISP · DIP**
 
 Étudiante : Ranya Amzghar  
-Encadrant : Essarraj Fouad
+Encadrant : Es-sarraj Fouad
 
 ---
 
