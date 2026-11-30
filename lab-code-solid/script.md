@@ -27,27 +27,3 @@
 1. Commençons par le premier principe, le SRP.
 2. Il dit qu'une classe doit avoir une seule responsabilité.
 3. Dans notre exemple, chaque classe a un travail différent.
-
-### **Slide 6 — OCP : Ouvert à l'extension, fermé à la modification**
-
-1. Passons maintenant au deuxième principe, le OCP.
-2. Il permet d'ajouter de nouvelles fonctionnalités sans modifier le code existant.
-3. Dans notre exemple, nous utilisons une interface pour ajouter différents formats.
-
-### **Slide 7 — LSP : Substitution de Liskov**
-
-1. Découvrons maintenant le troisième principe, le LSP.
-2. Il dit qu'une classe enfant peut remplacer sa classe parente.
-3. Le programme doit continuer à fonctionner correctement.
-
-### **Slide 8 — ISP : Ségrégation des interfaces**
-
-1. Passons au quatrième principe, le ISP.
-2. Il conseille de créer des interfaces simples et spécifiques.
-3. Dans notre exemple, nous séparons la lecture et l'écriture.
-
-### **Slide 9 — DIP : Inversion des dépendances**
-
-1. Enfin, voici le cinquième principe, le DIP.
-2. Il dit que le code doit dépendre des interfaces et non des classes concrètes.
-3. Cela permet de changer facilement l'implémentation.

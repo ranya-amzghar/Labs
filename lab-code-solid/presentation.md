@@ -304,7 +304,7 @@ style: |
 
 # Découvrir les cinq principes SOLID
 
-**SRP · OCP · LSP · ISP · DIP**
+**SRP · OCP**
 
 Étudiante : Ranya Amzghar  
 Encadrant : Es-sarraj Fouad
@@ -383,52 +383,3 @@ class SectionDAO{
 Exemple complet : `01-srp/exemple.php`
 
 <!-- Une classe doit avoir une seule responsabilité principale. -->
-
----
-
-## OCP — Ouvert à l'extension, fermé à la modification
-
-**Définition :** un logiciel peut être étendu sans modifier le code stable qui utilise ses abstractions.
-
-**Exemple:** 
-
-```php
-interface SectionFormatter{
-    public function format(Section $section): string;
-}
-
-class HtmlFormatter implements SectionFormatter{
-    public function format(Section $section): string{
-        return '<h2>' . $section->nom . '</h2>';
-    }
-}
-
-$display = new SectionDisplay(new HtmlFormatter());
-```
-Exemple complet : `02-ocp/exemple.php`
-
-<!-- OCP permet d'ajouter de nouvelles fonctionnalités sans modifier le code existant. -->
-
----
-
-## LSP — Substitution de Liskov
-
-**Définition :** Une classe enfant peut remplacer sa classe parent sans créer de problème.
-
-<!-- Une classe enfant peut remplacer sa classe parente. -->
-
----
-
-## ISP — Ségrégation des interfaces
-
-**Définition :** Une classe ne doit pas utiliser des méthodes dont elle n'a pas besoin.
-
-<!-- Chaque classe utilise seulement les méthodes dont elle a besoin. -->
-
----
-
-## DIP — Inversion des dépendances
-
-**Définition :** Les classes doivent dépendre des interfaces, pas directement des classes concrètes.
-
-<!-- Le code doit dépendre des interfaces et non des classes concrètes. -->
