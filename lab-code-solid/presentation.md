@@ -309,13 +309,17 @@ style: |
 Étudiante : Ranya Amzghar  
 Encadrant : Es-sarraj Fouad
 
+<!-- Aujourd'hui, je vais vous présenter les cinq principes SOLID. -->
+
 ---
 
 ## Plan de présentation
 
 1. Problème et besoin
-2. Définitions
-3. Solution et démonstrations
+2. Définition
+3. Solution
+
+<!-- Voici les différentes parties de ma présentation. -->
 
 ---
 
@@ -331,11 +335,13 @@ Encadrant : Es-sarraj Fouad
 
 Apprendre à appliquer les cinq principes SOLID pour mieux organiser le code, réduire les dépendances et faciliter la maintenance et l'évolution.
 
+<!-- Une classe peut avoir trop de responsabilités et trop de dépendances. -->
+
 ---
 
 # 2. Définitions — SOLID
 
-**SOLID** regroupe cinq principes de conception orientée objet qui aident à créer des logiciels plus faciles à comprendre, à faire évoluer et à tester.
+**SOLID** Ce sont cinq principes de programmation orientée objet (POO) qui aident à créer un code simple, clair, facile à modifier et à maintenir.
 
 | Lettre | Principe |
 |:---:|:---|
@@ -344,6 +350,8 @@ Apprendre à appliquer les cinq principes SOLID pour mieux organiser le code, r�
 | L | Liskov Substitution Principle |
 | I | Interface Segregation Principle |
 | D | Dependency Inversion Principle |
+
+<!-- SOLID regroupe cinq principes de programmation orientée objet. -->
 
 ---
 
@@ -374,6 +382,8 @@ class SectionDAO{
 ```
 Exemple complet : `01-srp/exemple.php`
 
+<!-- Une classe doit avoir une seule responsabilité principale. -->
+
 ---
 
 ## OCP — Ouvert à l'extension, fermé à la modification
@@ -397,29 +407,15 @@ $display = new SectionDisplay(new HtmlFormatter());
 ```
 Exemple complet : `02-ocp/exemple.php`
 
+<!-- OCP permet d'ajouter de nouvelles fonctionnalités sans modifier le code existant. -->
+
 ---
 
 ## LSP — Substitution de Liskov
 
 **Définition :** un sous-type peut remplacer son type parent sans rompre les attentes du code qui utilise ce type.
 
-**Exemple:** 
-
-```php
-class FeaturedSection extends Section{
-    public function getDisplayName(): string{
-        return 'À la une : ' . $this->nom;
-    }
-}
-
-function showSection(Section $section): string{
-    return $section->getDisplayName();
-}
-
-$regular = showSection(new Section(1, 'Sport', 'Actualités sportives'));
-$featured = showSection(new FeaturedSection(2, 'Culture', 'Actualités culturelles'));
-```
-Exemple complet : `03-lsp/exemple.php`
+<!-- Une classe enfant peut remplacer sa classe parente. -->
 
 ---
 
@@ -427,41 +423,12 @@ Exemple complet : `03-lsp/exemple.php`
 
 **Définition :** une interface doit rester ciblée afin qu'un client ne dépende que des opérations dont il a besoin.
 
-**Exemple:** 
-
-```php
-interface SectionReader{
-    public function findAll(): array;
-}
-
-interface SectionWriter{
-    public function save(Section $section): void;
-}
-
-class SectionDAO implements SectionReader, SectionWriter{
-    // Implémente la lecture et la sauvegarde.
-}
-```
-Exemple complet : `04-isp/exemple.php`
+<!-- Chaque classe utilise seulement les méthodes dont elle a besoin. -->
 
 ---
 
 ## DIP — Inversion des dépendances
 
-**Définition :** la logique métier dépend d'abstractions plutôt que d'implémentations techniques concrètes.
+**Définition :** Une classe doit utiliser une interface au lieu de dépendre directement d'une autre classe. Cela réduit les dépendances entre les classes.
 
-**Exemple:** 
-
-```php
-interface SectionRepository{
-    public function save(Section $section): void;
-    public function findByName(string $nom): ?Section;
-}
-
-$service = new SectionService(new SectionDAO());
-```
-Exemple complet : `05-dip/exemple.php`
-
----
-
-# 3. Démonstrations
+<!-- Le code doit dépendre des interfaces et non des classes concrètes. -->
