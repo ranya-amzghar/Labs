@@ -302,14 +302,14 @@ style: |
 
 ![Solicode](logo_solicode.png) ![OFPPT](ofppt_logo.png)
 
-# Découvrir les cinq principes SOLID
+# Découvrir SOLID
 
-**SRP · OCP**
+**Single Responsibility Principle**
 
 Étudiante : Ranya Amzghar  
 Encadrant : Es-sarraj Fouad
 
-<!-- Aujourd'hui, je vais vous présenter les cinq principes SOLID. -->
+<!-- Aujourd'hui, je vais vous présenter Single Responsibility Principle de SOLID. -->
 
 ---
 
