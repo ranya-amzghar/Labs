@@ -413,7 +413,7 @@ Exemple complet : `02-ocp/exemple.php`
 
 ## LSP — Substitution de Liskov
 
-**Définition :** un sous-type peut remplacer son type parent sans rompre les attentes du code qui utilise ce type.
+**Définition :** Une classe enfant peut remplacer sa classe parent sans créer de problème.
 
 <!-- Une classe enfant peut remplacer sa classe parente. -->
 
@@ -421,7 +421,7 @@ Exemple complet : `02-ocp/exemple.php`
 
 ## ISP — Ségrégation des interfaces
 
-**Définition :** une interface doit rester ciblée afin qu'un client ne dépende que des opérations dont il a besoin.
+**Définition :** Une classe ne doit pas utiliser des méthodes dont elle n'a pas besoin.
 
 <!-- Chaque classe utilise seulement les méthodes dont elle a besoin. -->
 
@@ -429,6 +429,6 @@ Exemple complet : `02-ocp/exemple.php`
 
 ## DIP — Inversion des dépendances
 
-**Définition :** Une classe doit utiliser une interface au lieu de dépendre directement d'une autre classe. Cela réduit les dépendances entre les classes.
+**Définition :** Les classes doivent dépendre des interfaces, pas directement des classes concrètes.
 
 <!-- Le code doit dépendre des interfaces et non des classes concrètes. -->
